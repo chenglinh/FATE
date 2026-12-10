@@ -1,0 +1,33 @@
+defaults:
+  - model: dinov3
+  - recipe: tar_chairs_things
+  - override hydra/job_logging: stdout
+  - _self_
+
+backbone_weights: null
+initialize: null
+resume: null
+start_stage: null
+output_dir: outputs/${model.backbone}/${recipe.name}
+device: cuda
+seed: 42
+batch_size: 32
+workers: 8
+lr: 0.0004
+weight_decay: 0.00001
+epsilon: 1.0e-8
+clip: 1.0
+gamma: 0.85
+log_every: 50
+checkpoint_every: 25000
+datasets:
+  tartanair: datasets/TartanAir
+  chairs: datasets/FlyingChairs
+  things: datasets/FlyingThings3D
+
+hydra:
+  run:
+    dir: .
+  job:
+    chdir: false
+  output_subdir: null

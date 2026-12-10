@@ -1,0 +1,12 @@
+name: chairs_things
+stages:
+  - dataset: chairs
+    steps: 50000
+    crop: [368, 496]
+    assignment_only: false
+    checkpoint_grouping: false
+  - dataset: things
+    steps: 100000
+    crop: [432, 960]
+    assignment_only: true
+    checkpoint_grouping: false

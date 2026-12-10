@@ -1,0 +1,19 @@
+defaults:
+  - model: dinov3
+  - override hydra/job_logging: stdout
+  - _self_
+
+checkpoint: ???
+image1: null
+image2: null
+input_dir: null
+pattern: '*.png'
+output_dir: outputs/inference
+device: cuda
+
+hydra:
+  run:
+    dir: .
+  job:
+    chdir: false
+  output_subdir: null

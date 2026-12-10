@@ -1,0 +1,22 @@
+defaults:
+  - model: dinov3
+  - override hydra/job_logging: stdout
+  - _self_
+
+checkpoint: ???
+dataset: sintel
+root: datasets/sintel
+split: training
+rendering: final
+output_dir: outputs/evaluation/${model.backbone}/${dataset}/${rendering}
+device: cuda
+workers: 4
+limit: null
+save_predictions: false
+
+hydra:
+  run:
+    dir: .
+  job:
+    chdir: false
+  output_subdir: null

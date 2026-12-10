@@ -1,0 +1,3 @@
+include train.py evaluate.py infer.py requirements.txt THIRD_PARTY_NOTICES.md
+recursive-include configs *.yaml
+recursive-include docs *.md
